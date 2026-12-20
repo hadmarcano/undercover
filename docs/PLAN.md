@@ -181,8 +181,8 @@ Prove the whole thing works together and document it.
 Success criteria:
 
 - [x] `npm run e2e` passes
-- [ ] With a real model, `uv run -m agent` works the whole queue: all 25 claims leave `waiting`, each with a decision, reasons and policy section, and no claim over $1,000 is paid without sign-off (`GET /api/claims` confirms). This costs well under a dollar on the default model, or is free with `MODEL_NAME=openrouter/free`, which may hit its daily allowance. I'll ask before running it
-- [ ] In the browser, the queue shows the results with the right status colors
+- [x] With a real model, `uv run -m agent` works the whole queue: all 25 claims leave `waiting`, each with a decision, reasons and policy section, and no claim over $1,000 is paid without sign-off (`GET /api/claims` confirms). This costs well under a dollar on the default model, or is free with `MODEL_NAME=openrouter/free`, which may hit its daily allowance. I'll ask before running it
+- [x] In the browser, the queue shows the results with the right status colors
 - [x] `docs/STATUS.md` lists the commands above, and each one works as written on Windows
 - [x] `npm run check` passes in full
 
