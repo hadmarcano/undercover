@@ -17,9 +17,9 @@ A claim's status is `waiting`, `in_progress`, `awaiting_sign_off` or `decided`.
 ## How to run it
 
 - `npm run dev`: the backend on port 8000 and the dashboard on http://localhost:5173
-- `uv run -m agent`: work every waiting claim in queue order (the backend must be running)
+- `npm run queue:run` (or `uv run -m agent`): work every waiting claim in queue order (the backend must be running)
 - `uv run -m agent CLM-1001`: work one claim
-- `uv run -m backend.reset`: rebuild the database from `data/`, which puts every claim back in the queue
+- `npm run queue:reset` (or `uv run -m backend.reset`): clear every decision, payment and step, and rebuild the database from `data/`, which puts every claim back in the queue
 - `npm run check`: every check
 
 ## Known limits
