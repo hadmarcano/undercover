@@ -16,7 +16,7 @@ const STATUSES: Status[] = [
 ];
 
 export function Queue() {
-  const { data: claims, error } = useApi<ClaimSummary[]>("/api/claims");
+  const { data: claims, error } = useApi<ClaimSummary[]>("/api/claims", 3000);
 
   if (error) return <p role="alert">Could not load the queue.</p>;
   if (!claims) return <p className="muted">Loading the queue</p>;

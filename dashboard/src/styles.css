@@ -291,3 +291,87 @@ blockquote {
   font-size: 1.3rem;
   font-weight: 700;
 }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.step code,
+.step pre {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+.step pre {
+  white-space: pre-wrap;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+.step-kind {
+  font-weight: 600;
+  color: var(--accent-ink);
+  min-width: 4.5rem;
+}
+
+.step-result .step-kind {
+  min-width: 0;
+}
+
+.step-result summary {
+  cursor: pointer;
+}
+
+.sign-off {
+  background: color-mix(in srgb, var(--coral) 22%, var(--panel));
+}
+
+.sign-off form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+select,
+button {
+  font: inherit;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+}
+
+select {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.instructions {
+  white-space: pre-wrap;
+  font-family: inherit;
+  margin: 0;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ClaimPage } from "./Claim";
+import { Instructions } from "./Instructions";
 import { Queue } from "./Queue";
 
 function useHash(): string {
@@ -19,6 +20,7 @@ function useHash(): string {
 function Page({ hash }: Readonly<{ hash: string }>) {
   const claim = /^#\/claims\/(.+)$/.exec(hash);
   if (claim) return <ClaimPage claimId={decodeURIComponent(claim[1])} />;
+  if (hash === "#/instructions") return <Instructions />;
   return <Queue />;
 }
 
@@ -36,6 +38,12 @@ export function App() {
             aria-current={hash === "" || hash === "#/" ? "page" : undefined}
           >
             Queue
+          </a>
+          <a
+            href="#/instructions"
+            aria-current={hash === "#/instructions" ? "page" : undefined}
+          >
+            Instructions
           </a>
         </nav>
       </header>

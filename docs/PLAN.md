@@ -163,11 +163,11 @@ Build what lets the team watch the agent and act on it.
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes with coverage of 80% or more
-- [ ] In the browser, running `uv run -m agent CLM-1001` (after a reset) while its page is open shows the steps appear one by one, then the decision, without a reload
-- [ ] A claim set up through the API as approved at $1,500.00 shows "Awaiting sign-off" and a held payment. Choosing Dana Whitfield and signing off moves it to decided with the payment shown
-- [ ] `#/instructions` shows the agent's instructions with no way to edit them
-- [ ] The queue page reflects a status change made through the API within a few seconds
+- [x] `npm run check:ts` passes with coverage of 80% or more
+- [x] In the browser, running `uv run -m agent CLM-1001` (after a reset) while its page is open shows the steps appear one by one, then the decision, without a reload
+- [x] A claim set up through the API as approved at $1,500.00 shows "Awaiting sign-off" and a held payment. Choosing Dana Whitfield and signing off moves it to decided with the payment shown
+- [x] `#/instructions` shows the agent's instructions with no way to edit them
+- [x] The queue page reflects a status change made through the API within a few seconds
 
 ## Phase 6: End-to-end tests, the full queue and the hand-over
 

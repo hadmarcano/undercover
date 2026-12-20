@@ -1,4 +1,7 @@
+import { useState } from "react";
+import { Activity } from "./Activity";
 import { DecisionChip, StatusChip } from "./Chips";
+import { SignOff } from "./SignOff";
 import { label, money, useApi, type Claim, type Policy } from "./api";
 
 function Facts({ facts }: Readonly<{ facts: [string, string][] }>) {
@@ -78,7 +81,15 @@ function PolicyPanel({ policyId }: Readonly<{ policyId: string }>) {
 }
 
 export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
-  const { data: claim, error } = useApi<Claim>(`/api/claims/${claimId}`);
+  const [live, setLive] = useState(true);
+  const {
+    data: claim,
+    error,
+    reload,
+  } = useApi<Claim>(`/api/claims/${claimId}`, live ? 2000 : 0);
+  const working =
+    claim?.status === "waiting" || claim?.status === "in_progress";
+  if (claim && working !== live) setLive(working);
 
   if (error) return <p role="alert">Could not load claim {claimId}.</p>;
   if (!claim) return <p className="muted">Loading claim {claimId}</p>;
@@ -145,8 +156,12 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
           </section>
         </div>
         <div className="stack">
+          {claim.status === "awaiting_sign_off" && (
+            <SignOff claim={claim} onSignedOff={reload} />
+          )}
           <DecisionPanel claim={claim} />
           <PolicyPanel policyId={claim.policy_id} />
+          <Activity claimId={claim.claim_id} live={live} />
         </div>
       </div>
     </>
