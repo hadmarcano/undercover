@@ -1,19 +1,47 @@
 import { useEffect, useState } from "react";
+import { ClaimPage } from "./Claim";
+import { Queue } from "./Queue";
+
+function useHash(): string {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const changed = () => {
+      setHash(window.location.hash);
+    };
+    window.addEventListener("hashchange", changed);
+    return () => {
+      window.removeEventListener("hashchange", changed);
+    };
+  }, []);
+  return hash;
+}
+
+function Page({ hash }: Readonly<{ hash: string }>) {
+  const claim = /^#\/claims\/(.+)$/.exec(hash);
+  if (claim) return <ClaimPage claimId={decodeURIComponent(claim[1])} />;
+  return <Queue />;
+}
 
 export function App() {
-  const [status, setStatus] = useState("checking");
-
-  useEffect(() => {
-    void fetch("/api/health")
-      .then((response) => (response.ok ? "up" : "down"))
-      .catch(() => "down")
-      .then(setStatus);
-  }, []);
-
+  const hash = useHash();
   return (
-    <main>
-      <h1>UnderCover</h1>
-      <p>Backend: {status}</p>
-    </main>
+    <>
+      <header className="masthead">
+        <a className="brand" href="#/">
+          UnderCover <span className="tagline">Claims</span>
+        </a>
+        <nav aria-label="Main">
+          <a
+            href="#/"
+            aria-current={hash === "" || hash === "#/" ? "page" : undefined}
+          >
+            Queue
+          </a>
+        </nav>
+      </header>
+      <main>
+        <Page hash={hash} />
+      </main>
+    </>
   );
 }

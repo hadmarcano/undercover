@@ -145,11 +145,11 @@ Build the screens the team reads, in the brand.
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes, with strict TypeScript, no `any` and coverage of 80% or more
-- [ ] In the browser, with Playwright MCP, `http://localhost:5173/` shows 25 claims in queue order with their statuses, and counts by status
-- [ ] Clicking `CLM-1001` opens its page, which shows the story, items, documents and policy
-- [ ] For a decided claim, the page shows the decision, payout as $420.00 style, two or three sentences of reasons and the policy section
-- [ ] The fonts and colors match `docs/BRAND.md` in light mode and in dark mode (checked by screenshot with the color scheme emulated)
+- [x] `npm run check:ts` passes, with strict TypeScript, no `any` and coverage of 80% or more
+- [x] In the browser, with Playwright MCP, `http://localhost:5173/` shows 25 claims in queue order with their statuses, and counts by status
+- [x] Clicking `CLM-1001` opens its page, which shows the story, items, documents and policy
+- [x] For a decided claim, the page shows the decision, payout as $420.00 style, two or three sentences of reasons and the policy section
+- [x] The fonts and colors match `docs/BRAND.md` in light mode and in dark mode (checked by screenshot with the color scheme emulated)
 
 ## Phase 5: Live activity, sign-off and the instructions view
 
