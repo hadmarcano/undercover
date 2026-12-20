@@ -124,13 +124,13 @@ Replace the hello-world agent with the claims agent and its command line.
 
 Success criteria:
 
-- [ ] `uv run pytest agent -q` passes, and no test calls a model
-- [ ] A stub run that approves $420.00 and pays leaves the claim `decided`, with steps recorded for each tool call, each result and the reply
-- [ ] A stub run that approves $1,500.00 and then tries to pay leaves the claim `awaiting_sign_off` with no payment. The agent's tool result carries the backend's refusal
-- [ ] A stub run that declines leaves the claim `decided` with payout 0
-- [ ] The command line with a claim id runs one claim. Without one it runs each waiting claim in queue order (tested with a stub `run`)
-- [ ] With the backend running and a real model, `uv run -m agent CLM-1001` finishes, prints a decision with a payout and reasons, and the claim is no longer `waiting`. This costs a few cents
-- [ ] `npm run check:python` passes with coverage of 80% or more
+- [x] `uv run pytest agent -q` passes, and no test calls a model
+- [x] A stub run that approves $420.00 and pays leaves the claim `decided`, with steps recorded for each tool call, each result and the reply
+- [x] A stub run that approves $1,500.00 and then tries to pay leaves the claim `awaiting_sign_off` with no payment. The agent's tool result carries the backend's refusal
+- [x] A stub run that declines leaves the claim `decided` with payout 0
+- [x] The command line with a claim id runs one claim. Without one it runs each waiting claim in queue order (tested with a stub `run`)
+- [x] With the backend running and a real model, `uv run -m agent CLM-1001` finishes, prints a decision with a payout and reasons, and the claim is no longer `waiting`. This costs a few cents
+- [x] `npm run check:python` passes with coverage of 80% or more
 
 ## Phase 4: The dashboard's queue and claim views
 
