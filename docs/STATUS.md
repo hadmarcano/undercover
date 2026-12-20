@@ -1,10 +1,16 @@
 # Status
 
-A hello-world skeleton with every check in place:
+The claims pilot is being built to `docs/PLAN.md`.
 
-- `backend/`: one route, `GET /api/health`
-- `agent/`: the entry point `run(claim_id, thread_id)`, with one tool that calls the health route
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page
+## Built
 
-Nothing of UnderCover is built yet. Update this file as you build.
+- `backend/`: FastAPI on SQLite. The database `backend/undercover.db` is created and seeded from `data/` on first start. It serves the claims queue, claims, policies with their plan terms, customers with their claim history, handlers, the policy wording and the agent's instructions (`backend/instructions.md`)
+- `agent/`: still the hello-world skeleton
+- `dashboard/`: still the hello-world skeleton
+- `e2e/`: one test of the skeleton page
+
+## How to run it
+
+- `npm run dev`: the backend on port 8000 and the dashboard on port 5173
+- `uv run -m backend.reset`: rebuild the database from `data/`
+- `npm run check`: every check
