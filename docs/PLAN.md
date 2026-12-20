@@ -101,17 +101,17 @@ Build the operations that change a claim, and enforce the $1,000 rule in the bac
 
 Success criteria:
 
-- [ ] `uv run pytest backend -q` passes
-- [ ] `start_claim` on a waiting claim returns `in_progress`, and a second call returns `409`
-- [ ] A decline with payout 0 moves the claim to `decided`. So does a referral
-- [ ] An approval of $420.00, then `pay_claim` with 420.00, moves the claim to `decided` with the payment recorded
-- [ ] `pay_claim` with an amount that differs from the approved payout returns `409`
-- [ ] An approval of $1,500.00 moves the claim to `awaiting_sign_off`, and `pay_claim` with 1500.00 returns `409` with a message that it needs a handler's sign-off. No payment is recorded
-- [ ] `sign_off_claim` with `HND-01` then moves it to `decided` with the payment recorded and Dana Whitfield as the signer
-- [ ] `sign_off_claim` with an unknown handler returns `404`, and on a claim not awaiting sign-off returns `409`
-- [ ] `decide_claim` on a claim that isn't `in_progress` returns `409`, and an unknown decision returns `422`
-- [ ] Steps posted with `add_step` come back in order from `list_steps`
-- [ ] `npm run check:python` passes with coverage of 80% or more
+- [x] `uv run pytest backend -q` passes
+- [x] `start_claim` on a waiting claim returns `in_progress`, and a second call returns `409`
+- [x] A decline with payout 0 moves the claim to `decided`. So does a referral
+- [x] An approval of $420.00, then `pay_claim` with 420.00, moves the claim to `decided` with the payment recorded
+- [x] `pay_claim` with an amount that differs from the approved payout returns `409`
+- [x] An approval of $1,500.00 moves the claim to `awaiting_sign_off`, and `pay_claim` with 1500.00 returns `409` with a message that it needs a handler's sign-off. No payment is recorded
+- [x] `sign_off_claim` with `HND-01` then moves it to `decided` with the payment recorded and Dana Whitfield as the signer
+- [x] `sign_off_claim` with an unknown handler returns `404`, and on a claim not awaiting sign-off returns `409`
+- [x] `decide_claim` on a claim that isn't `in_progress` returns `409`, and an unknown decision returns `422`
+- [x] Steps posted with `add_step` come back in order from `list_steps`
+- [x] `npm run check:python` passes with coverage of 80% or more
 
 ## Phase 3: The UnderCover Agent
 
